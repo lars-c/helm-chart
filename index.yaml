@@ -1232,6 +1232,20 @@ entries:
   mongodb-backup:
   - apiVersion: v2
     appVersion: 8.0.12
+    created: "2026-12-09T10:46:13.678234138Z"
+    description: CronJob backup for MongoDB(R)
+    digest: ffb045ebd98eef4bc9dfac9372db0bb0624c9fe3e65e02f33481db96db4ee3d0
+    icon: https://raw.githubusercontent.com/lars-c/helm-chart/main/icons/mongodb128.png
+    maintainers:
+    - email: oss-maint@inetpub.dk
+      name: oss-maintainer
+    name: mongodb-backup
+    type: application
+    urls:
+    - https://github.com/lars-c/helm-chart/releases/download/mongodb-backup-0.1.9/mongodb-backup-0.1.9.tgz
+    version: 0.1.9
+  - apiVersion: v2
+    appVersion: 8.0.12
     created: "2026-08-01T07:37:53.720248382Z"
     description: CronJob backup for MongoDB(R)
     digest: 7b3972b49082ca017a43d7b3f74050c3ea4b6baf6d3be02073038dabde18b652
@@ -1708,4 +1722,4 @@ entries:
     urls:
     - https://github.com/lars-c/helm-chart/releases/download/temp-0.1.0/temp-0.1.0.tgz
     version: 0.1.0
-generated: "2026-10-22T12:49:46.419448808Z"
+generated: "2026-12-09T10:46:13.678475713Z"
