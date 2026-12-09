@@ -113,6 +113,26 @@ entries:
   joomla-basic:
   - apiVersion: v2
     appVersion: 6.0.0
+    created: "2026-12-09T10:58:39.050239336Z"
+    dependencies:
+    - name: common
+      repository: file://./charts/common
+      version: 1.0.0
+    - name: mysql
+      repository: file://./charts/mysql
+      version: 1.0.0
+    description: Joomla chart with automatic installer
+    digest: 7bdf2b6749faab9e433efd62a583d070b4abb2ff00a1199bd469cb756030d5f1
+    icon: https://raw.githubusercontent.com/lars-c/helm-chart/main/icons/joomla128-00.png
+    maintainers:
+    - email: oss-maint@inetpub.dk
+      name: oss-maintainer
+    name: joomla-basic
+    urls:
+    - https://github.com/lars-c/helm-chart/releases/download/joomla-basic-0.4.8/joomla-basic-0.4.8.tgz
+    version: 0.4.8
+  - apiVersion: v2
+    appVersion: 6.0.0
     created: "2026-10-22T12:49:46.419119074Z"
     dependencies:
     - name: common
@@ -1722,4 +1742,4 @@ entries:
     urls:
     - https://github.com/lars-c/helm-chart/releases/download/temp-0.1.0/temp-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-09T10:46:13.678475713Z"
+generated: "2026-12-09T10:58:39.050453499Z"
