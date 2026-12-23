@@ -4,6 +4,7 @@ metadata:
   name: {{ .Values.serviceName }} # Must match the serviceName in the StatefulSet
 spec:
   clusterIP: None
+  publishNotReadyAddresses: true
   selector:
 {{- include "mongodb.selectorLabels" . | nindent 4 }}
   ports:
