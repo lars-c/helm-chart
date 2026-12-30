@@ -11,6 +11,10 @@ spec:
           restartPolicy: OnFailure
           containers:
           - name: mongodump
+            labels:
+              {{- with .Values.customLabels -}}
+              {{ toYaml . | nindent 14 }}
+              {{- end }}
             image: {{ .Values.image.repository }}:{{ .Values.image.tag }}
             imagePullPolicy: {{ .Values.image.pullPolicy }}
             envFrom:

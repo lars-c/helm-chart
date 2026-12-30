@@ -55,7 +55,6 @@ spec:
 {{- end }}
 
 {{- if .Values.networkPolicy.backupClient.enabled }}
-    # MongoDB backup access from the MongoDB namespace
     - from:
         - podSelector:
             matchLabels:

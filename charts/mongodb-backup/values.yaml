@@ -1,36 +1,39 @@
 # Default values for mongodb-backup.
 # This is a YAML-formatted file.
 
-
-# This sets the container image more information can be found here: https://kubernetes.io/docs/concepts/containers/images/
+## Container image
 image:
   repository: ghcr.io/lars-c/mongodb-tools
   tag: "100.20.1"
   pullPolicy: IfNotPresent1
 
-# Set version of the CronJob API to use. v1 is the default and recommended version. v0 is deprecated and will be removed in a future release.
+## Additional labels for MongoDB network policy.
+customLabels:
+  graylog-mongodb-client: "true"   
+
+## Set version of the CronJob API to use. v1 is the default and recommended version. v0 is deprecated and will be removed in a future release.
 cronjobversion:
   v0:
     enabled: false
   v1:
     enabled: true  
 
-# This is to override the chart name.
+## This is to override the chart name.
 nameOverride: ""
 fullnameOverride: ""
 
-# This is the name of the CronJob
+## This is the name of the CronJob
 name: "mongodb-dump"
 
-# This is for setting up the mongodb authentication
+## This is for setting up the mongodb authentication
 auth:
   rootUsername: "admin"
   rootPassword: "SecurePassword123"
 
-# This is the MongoDB FQDN host address
+## This is the MongoDB FQDN host address
 mongoHost: "mongo-service.mongodb.svc.cluster.local"  
 
-# This section builds out the service account more information can be found here: https://kubernetes.io/docs/concepts/security/service-accounts/
+## This section builds out the service account more information can be found here: https://kubernetes.io/docs/concepts/security/service-accounts/
 serviceAccount:
   # Specifies whether a service account should be created
   create: true
@@ -42,36 +45,25 @@ serviceAccount:
   # If not set and create is true, a name is generated using the fullname template
   name: ""
 
-podSecurityContext: {}
-  # fsGroup: 2000
-
-securityContext: {}
-  # capabilities:
-  #   drop:
-  #   - ALL
-  # readOnlyRootFilesystem: true
-  # runAsNonRoot: true
-  # runAsUser: 1000
-
-# CronJob schedule and retention days
+## CronJob schedule and retention days
 backup:
   schedule: "*/5 * * * *" # Runs backup every five minutes
   retentionDays: 14       # Retention days for backup files
 
-# NFS mount options
+## NFS mount options
 mountOptions:
   nfsvers: 4.1
   # Max read I/O request sizes (bytes)
   hard: true # false will enable a soft mount
   timeo: 600  
 
-# NFS server configuration
+## NFS server configuration
 nfs:
-  # sulaco/192.168.5.116
-  server: 192.168.5.116
-  path: /var/nfs/backup
+  # nostrom/192.168.10.10
+  server: 192.168.10.10
+  path: /mnt/tank/nfs/backup/mongodb
 
-# Persistent Volume Claim Template configuration
+## Persistent Volume Claim Template configuration
 persistence:
   size: 1Gi
   accessMode: ReadWriteMany
