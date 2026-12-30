@@ -1393,6 +1393,20 @@ entries:
   mongodb-basic:
   - apiVersion: v2
     appVersion: 8.0.12
+    created: "2026-12-30T14:06:22.71904327Z"
+    description: MongoDB(R) StatefulSet for Kubernetes
+    digest: 1e6703fb98a5bbd11d63bfd2fb9fadd9f8e29f81968bc728fe09eb8472bdd8ce
+    icon: https://raw.githubusercontent.com/lars-c/helm-chart/main/icons/mongodb128.png
+    maintainers:
+    - email: oss-maint@inetpub.dk
+      name: oss-maintainer
+    name: mongodb-basic
+    type: application
+    urls:
+    - https://github.com/lars-c/helm-chart/releases/download/mongodb-basic-0.2.13/mongodb-basic-0.2.13.tgz
+    version: 0.2.13
+  - apiVersion: v2
+    appVersion: 8.0.12
     created: "2026-12-30T14:00:12.347740181Z"
     description: MongoDB(R) StatefulSet for Kubernetes
     digest: 2e614d4e199835b3ceb43371a103ca01a4af2fff8675ddac8a7df123ae496bdd
@@ -1784,4 +1798,4 @@ entries:
     urls:
     - https://github.com/lars-c/helm-chart/releases/download/temp-0.1.0/temp-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-30T14:00:12.348074468Z"
+generated: "2026-12-30T14:06:22.719385056Z"
