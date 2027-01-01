@@ -5,11 +5,11 @@
 image:
   repository: ghcr.io/lars-c/mongodb-tools
   tag: "100.20.1"
-  pullPolicy: IfNotPresent1
+  pullPolicy: IfNotPresent
 
 ## Additional labels for MongoDB network policy.
-customLabels:
-  graylog-mongodb-client: "true"   
+customLabels: 
+  mongodb-backup-client: "true"
 
 ## Set version of the CronJob API to use. v1 is the default and recommended version. v0 is deprecated and will be removed in a future release.
 cronjobversion:
@@ -28,7 +28,8 @@ name: "mongodb-dump"
 ## This is for setting up the mongodb authentication
 auth:
   rootUsername: "admin"
-  rootPassword: "SecurePassword123"
+  #rootPassword: "SecurePassword123"
+  rootPassword: "EpPNzTpcZ7KRJpTJSpn6kB2Uvt"
 
 ## This is the MongoDB FQDN host address
 mongoHost: "mongo-service.mongodb.svc.cluster.local"  
